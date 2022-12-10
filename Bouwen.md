@@ -1,7 +1,60 @@
-Bouwen:
+## Bouwen:
+
+### Favicon:
 
 Ik heb een favicon toegevoegd. Dit is een klein plaatje naast de titel van je websitepagina bovenin de browser. Dit heb ik kunnen maken door de volgende code toe te voegen in de head van mijn HTML:
 
 ```HTML
 <link rel="shortcut icon" href="assets/favicon.ico.png">
 ```
+
+### Javascript:
+
+Voor deze opdracht heb ik voor het eerst Javascript gebruikt. Bekijk mijn volgende JavaScript code:
+
+```JS
+let button = document.querySelector('.logbook button');
+let weekOverview = document.querySelector('.logbook div');
+let tabButtons = document.querySelectorAll('.logbook li button');
+button.addEventListener('click', openLogboek);
+function openLogboek(){
+    weekOverview.classList.toggle('active');
+    tabButtons.forEach(function(tabButton) {
+        if(tabButton.tabIndex == "-1"){
+            tabButton.tabIndex="0";
+            // alert('-1')
+        }
+        else {
+            tabButton.tabIndex="-1";
+            // alert('0')
+        }
+    })
+}
+```
+
+Ik heb 3 variabelen gemaakt. De eerste variabel let button selecteerd een knop binnen logboek. De variabel let weekOverview is de div binnen logbook die de inhoud aangeeft als je op de knop zou drukken. En de variabel let tabButtons geeft de dagen knoppen aan binnen de knop van weekoverzicht. 
+
+Door een addEventListener toe te voegen met click wordt de functie openLogboek in gang gezet. Door een toggle te gebruiken kan een class worden toegevoegd en worden weggehaald bij een element in de HTML. In dit geval geef ik de `class='active'` aan de `div` binnen het logboek. In de CSS heb ik de volgende code gegeven aan de div zonder class='active', let hier vooral op de `max-height` en de `opacity`:
+
+```CSS
+.logbook div{
+    max-height:0px;
+    background-color: var(--geel);
+    display:flex;
+    transition: opacity 0.5s linear 0.3s, max-height 1.5s;
+    overflow:hidden;
+    opacity:0;
+}
+```
+
+En deze CSS code heeft de div als de class='active' is toegevoegd:
+
+```CSS
+.logbook div.active{
+    max-height:2000px;
+    opacity:1;
+}
+```
+Deze `class='active'` overruled de waarden die staan in `.logbook div` met de waarden `max-height` en `opacity`. Hierdoor zakken de andere knoppen weg en komt het weekoverzicht te voorschijn.
+
+Verder ben ik bezig geweest om alle buttons tabbaar te maken met de tab knop. Als ik nu ging tabben, ging de computer ook alle dag knoppen langs als ze verborgen waren. Dit wil ik niet, daarom heb ik in de `HTML` de waarde `tabindex="-1"` toegevoegd aan de dag knoppen. Hierdoor zijn ze niet meer tabbaar. Maar ik wil juist wel dat ze te tabben zijn als het weekoverzicht zichtbaar en uitgeklapt is. Hier heb ik `JavaScript` voor gebruikt. Met de variabel let `tabButtons` en daarin in `querySelectorAll` te zetten selecteer ik alle dagknoppen. Daarna heb ik een soort loop gemaakt met een functie erin die een if/else statement heeft. Door `forEach` te gebruiken gaat deze elke button af, en kijkt die of die `tabindex -1` heeft. Als dat zo is veranderd het die in 0 en andersom. Daardoor worden ze tabbaar als het is uitgeklapt en niet meer tabbaar als het is ingeklapt.
