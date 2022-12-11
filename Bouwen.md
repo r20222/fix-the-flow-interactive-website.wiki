@@ -56,3 +56,16 @@ En deze CSS code heeft de div als de class='active' is toegevoegd:
 Deze `class='active'` overruled de waarden die staan in `.logbook div` met de waarden `max-height` en `opacity`. Hierdoor zakken de andere knoppen weg en komt het weekoverzicht te voorschijn.
 
 Verder ben ik bezig geweest om alle buttons tabbaar te maken met de tab knop. Als ik nu ging tabben, ging de computer ook alle dag knoppen langs als ze verborgen waren. Dit wil ik niet, daarom heb ik in de `HTML` de waarde `tabindex="-1"` toegevoegd aan de dag knoppen. Hierdoor zijn ze niet meer tabbaar. Maar ik wil juist wel dat ze te tabben zijn als het weekoverzicht zichtbaar en uitgeklapt is. Hier heb ik `JavaScript` voor gebruikt. Met de variabel let `tabButtons` en daarin in `querySelectorAll` te zetten selecteer ik alle dagknoppen. Daarna heb ik een soort loop gemaakt met een functie erin die een if/else statement heeft. Door `forEach` te gebruiken gaat deze elke button af, en kijkt die of die `tabindex -1` heeft. Als dat zo is veranderd het die in 0 en andersom. Daardoor worden ze tabbaar als het is uitgeklapt en niet meer tabbaar als het is ingeklapt.
+
+### button:focus
+
+Ik heb button:focus meerdere keren uitgeprobeerd, maar dit werkt niet. Ik heb uitgevonden dat je de button wel kan focussen als je de button een class geeft, en dat je dan die class selecteerd in de CSS ipv het button element. Bekijk de code hieronder:
+
+```CSS
+.info-buttons:focus{
+    background-color:var(--lichtblauw);
+    color:white;
+    outline: 5px solid black;
+}
+```
+
