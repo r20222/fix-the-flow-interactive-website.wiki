@@ -69,3 +69,42 @@ Ik heb button:focus meerdere keren uitgeprobeerd, maar dit werkt niet. Ik heb ui
 }
 ```
 
+### Logboek alle knoppen uitklappen
+
+Ik wil graag dat alle knoppen uitklapbaar worden. Dit kan gemaakt worden met JavaScript. Gelukkig heb ik hierbij hulp gehad van de docent. Eerst heb ik in de HTML inhoud gegeven zodat er iets is uit te klappen bij de 2e knop. Hierna heb ik in de JavaScript de volgende code gebruikt:
+```JS
+const buttons = document.querySelectorAll('.button-accordion');
+```
+Door de All toe te voegen selecteerd deze variabel alle 3 de knoppen. Daarna moet er iets worden gekoppeld aan elk van deze knoppen, dit kan met forEach te gebruiken. We hebben de volgende functie geschreven:
+```JS
+buttons.forEach(button => {
+    // console.log(button)
+    button.addEventListener('click', openLogbookSection, false);
+})
+```
+
+Door console.log te gebruiken kan je steeds controleren of je op de goede weg zit. Uit dit stukje code kan je lezen dat als er op een van de buttons geklikt wordt dat de functie openLogbookSection in gang gezet wordt. (Ik snap nog niet wat false inhoud.)
+
+Hieronder de code in de function:
+
+```JS
+function openLogbookSection(event){
+    console.log(event) 
+    const panel = event.target.nextElementSibling;
+    
+    panel.classList.toggle('active');
+
+    tabButtons.forEach(function(tabButton) {
+        if(tabButton.tabIndex == "-1"){
+            tabButton.tabIndex="0";
+        }
+        else {
+            tabButton.tabIndex="-1";
+        }
+    })
+}
+```
+Door console.log te gebruiken kan je in de inspector in de console zien dat als je klikt op de button dat het een pointer event is. Als je deze in de console uitklap zie je een target staan:
+![image](https://user-images.githubusercontent.com/101579892/207847176-fe26338c-1e36-4daf-92e7-4757bfa2321a.png)
+Het target is hier de button waar op geklikt is.
+
