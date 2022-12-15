@@ -109,3 +109,6 @@ Door console.log te gebruiken kan je in de inspector in de console zien dat als 
 Het target is hier de button waar op geklikt is.
 `nextElementSibling` Selecteerd de eerste sibling na de target. `panel.classList.toggle('active');` Geeft daarom de class active aan de div die wordt uitgeklapt. Hierdoor wordt deze dus uitgeklapt.
 
+### button img
+
+Het was nog even een probleem dat het plaatje van de pijl klikbaar was waarna er niks gebeurt omdat deze niet is gekoppeld aan de JavaScript. Dit kan worden opgelost door deze img een `pointer-events: none;` te geven.
