@@ -107,4 +107,5 @@ function openLogbookSection(event){
 Door console.log te gebruiken kan je in de inspector in de console zien dat als je klikt op de button dat het een pointer event is. Als je deze in de console uitklap zie je een target staan:
 ![image](https://user-images.githubusercontent.com/101579892/207847176-fe26338c-1e36-4daf-92e7-4757bfa2321a.png)
 Het target is hier de button waar op geklikt is.
+`nextElementSibling` Selecteerd de eerste sibling na de target. `panel.classList.toggle('active');` Geeft daarom de class active aan de div die wordt uitgeklapt. Hierdoor wordt deze dus uitgeklapt.
 
