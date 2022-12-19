@@ -112,3 +112,35 @@ Het target is hier de button waar op geklikt is.
 ### button img
 
 Het was nog even een probleem dat het plaatje van de pijl klikbaar was waarna er niks gebeurt omdat deze niet is gekoppeld aan de JavaScript. Dit kan worden opgelost door deze img een `pointer-events: none;` te geven.
+
+
+
+
+### JS img switch on click
+
+Ik heb een vraag over Javascript. Ik ben bezig met het maken van een logboek voor Vini Mini. In het logboek heb ik 3 buttons met op elke button een img van een pijl omlaag, ik wil dat als ik een button aanklik dat de pijl veranderd naar een pijl omhoog. Ik heb nu deze Javascript code geschreven waardoor alle 3 de pijlen veranderen als je klikt, maar ik wil dat alleen de pijl veranderd van de specifieke knop die je aandrukt.
+
+```JS
+const buttons = document.querySelectorAll('.button-accordion');
+const tabButtons = document.querySelectorAll('.button-day');
+let arrowDown = document.querySelectorAll('.arrow-down')
+
+buttons.forEach(button => {
+    button.addEventListener('click', openLogbookSection, false);
+})
+
+function openLogbookSection(event){
+
+    const panel = event.target.nextElementSibling;
+    panel.classList.toggle('active');
+    
+    arrowDown.forEach(down =>{
+        if (down.src.match("assets/arrow-down.svg")) {
+            down.src = "assets/arrow-up.svg";
+        }
+        else if(down.src.match("assets/arrow-up.svg")) {
+            down.src = "assets/arrow-down.svg";
+        }
+    })
+}
+```
