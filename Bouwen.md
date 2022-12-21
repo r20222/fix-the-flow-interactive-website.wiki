@@ -201,3 +201,9 @@ if(panel == btn1){
 ```
 
 Wat ik in deze code eigenlijk zeg is dat als je geklikt hebt op bijv. de eerste button dat de `class="active"` automatisch wordt verwijderd bij de andere buttons en wordt toegevoegd aan de geklikte button. Ik heb ditzelfde idee toegepast op de pijltjes die moeten omdraaien.
+
+
+### Pijlen netjes links uitgelijnt
+
+Eerst dacht ik dat ik dit met flexbox moest maken, maar uiteindelijk heb ik het gemaakt door `margin-left:auto;` toe te voegen aan de `img`.
+verder heeft de button wel `display:flex;` en `justify-content:flex-start;` maar door deze `margin-left:auto;` toe te voegen komen de pijlen netjes rechts te staan. :)
