@@ -160,3 +160,44 @@ transform.classList.toggle('arrow-transform');
 ```
 
 door eerst vanalles uit te proberen met console.log kon ik in de console zien of ik de img getarget had. Daarna was het makkelijk om aan elkaar te koppelen:)
+
+
+### In en uitklappen
+
+Ik wilde in JS maken dat als een button word aangeklikt dat de andere knoppen automatisch worden ingeklapt. Ik vond dit heel lastig om te maken, ik kon een hele tijd niet vinden hoe ik dit moest maken, uiteindelijk is dit wel gelukt door middel van if/if else. Ik weet zeker dat er een veel makkelijkere manier moet zijn om dit effect te bereiken, dat zou ik wel graag willen weten. Bekijk de code hieronder:
+
+```JS
+   const btn1 = document.getElementById('button1');
+    const btn2 = document.getElementById('button2');
+    const btn3 = document.getElementById('button3');
+    const arrow1 = document.getElementById('arrow1');
+    const arrow2 = document.getElementById('arrow2');
+    const arrow3 = document.getElementById('arrow3');
+    const panel = event.target.nextElementSibling;
+    
+if(panel == btn1){
+    btn1.classList.toggle('active');
+    arrow1.classList.toggle('arrow-transform')
+    arrow2.classList.remove('arrow-transform')
+    arrow3.classList.remove('arrow-transform')
+    btn2.classList.remove('active');
+    btn3.classList.remove('active');
+} else if (panel == btn2){
+    btn2.classList.toggle('active');
+    arrow2.classList.toggle('arrow-transform')
+    arrow1.classList.remove('arrow-transform')
+    arrow3.classList.remove('arrow-transform')
+    btn1.classList.remove('active');
+    btn3.classList.remove('active');
+} else if (panel == btn3){
+    btn3.classList.toggle('active');
+    arrow3.classList.toggle('arrow-transform')
+    arrow1.classList.remove('arrow-transform')
+    arrow2.classList.remove('arrow-transform')
+    btn1.classList.remove('active');
+    btn2.classList.remove('active');
+}
+
+```
+
+Wat ik in deze code eigenlijk zeg is dat als je geklikt hebt op bijv. de eerste button dat de `class="active"` automatisch wordt verwijderd bij de andere buttons en wordt toegevoegd aan de geklikte button. Ik heb ditzelfde idee toegepast op de pijltjes die moeten omdraaien.
