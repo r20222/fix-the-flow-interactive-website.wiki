@@ -144,3 +144,19 @@ function openLogbookSection(event){
     })
 }
 ```
+
+### Het is gelukt om dit te maken!! :)
+
+Uiteindelijk lukte het om te maken met behulp van toggle. Ik had een class aangemaakt die ik toe wilde voegen aan de img van het pijltje. In de class staat dat de img 180 graden omgedraaid moet worden. Bekijk hieronder mijn code:
+
+```JS
+const transform = event.target.firstElementChild;
+transform.classList.toggle('arrow-transform');
+```
+```CSS
+.arrow-transform{
+    transform:rotate(180deg);
+}
+```
+
+door eerst vanalles uit te proberen met console.log kon ik in de console zien of ik de img getarget had. Daarna was het makkelijk om aan elkaar te koppelen:)
