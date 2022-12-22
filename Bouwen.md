@@ -212,3 +212,17 @@ verder heeft de button wel `display:flex;` en `justify-content:flex-start;` maar
 
 Ik had een probleem waarbij ik bij het maken van de desktopversie als ik het logboek en de kalender naast elkaar wilde hebben, er een groot geel vlak onder het logboek kwam te staan. Dit heb ik na heel lang zoeken en van alles te proberen weten te verhelpen door het logboek in de originele mobile-first mode een `height: fit-content;` te geven.
 
+### mobile first kalender dagen geel
+
+Ik heb dankzij JavaScript kunnen maken dat de dagen die een taak hebben een gele kleur kunnen geven. Bekijk de volgende code:
+
+```JS
+let tdp = document.querySelectorAll('td');
+
+tdp.forEach(function(td){
+    if(td.firstElementChild){
+        td.classList.add('yellow-mark-calender');
+    }
+});
+```
+Eerst heb ik een variabel gemaakt die alle `td` elementen selecteert. Daarna geeft ik die met `forEach` een functie die controleerd of de td een child element heeft, dit is met `firstElementChild`, daarna geef ik deze td de class die een gele achtergrond kleur geeft. Wat ik nog niet begrijp is dat wanneer ik ipv `firstElementChild` `firstChild` gebruik dat alle td's geel worden... wat is hier het verschil????
