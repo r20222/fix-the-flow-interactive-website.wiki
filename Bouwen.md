@@ -207,3 +207,8 @@ Wat ik in deze code eigenlijk zeg is dat als je geklikt hebt op bijv. de eerste 
 
 Eerst dacht ik dat ik dit met flexbox moest maken, maar uiteindelijk heb ik het gemaakt door `margin-left:auto;` toe te voegen aan de `img`.
 verder heeft de button wel `display:flex;` en `justify-content:flex-start;` maar door deze `margin-left:auto;` toe te voegen komen de pijlen netjes rechts te staan. :)
+
+### Height: fit-content;
+
+Ik had een probleem waarbij ik bij het maken van de desktopversie als ik het logboek en de kalender naast elkaar wilde hebben, er een groot geel vlak onder het logboek kwam te staan. Dit heb ik na heel lang zoeken en van alles te proberen weten te verhelpen door het logboek in de originele mobile-first mode een `height: fit-content;` te geven.
+
